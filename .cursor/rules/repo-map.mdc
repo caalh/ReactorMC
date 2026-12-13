@@ -1,0 +1,12 @@
+---
+description: Repo map — public deck mirror; decks come from reactormc.net and are never edited here
+alwaysApply: true
+---
+
+# Where this repo sits
+
+This repo is a downstream copy of the example decks in the reactormc.net site repo (`scone-examples/`, `openmc-examples/`, `mcnp-examples/`, `serpent-examples/`). Fix decks upstream, then copy them here and update the "Last synced" line in `README.md`. Run outputs (`*.h5`, `tallies.out`, generated `model.xml`) are not mirrored.
+
+Before calling a change done, run the drift check (the maintainers run it from their checkout of the site repo); it must pass with `--strict` before a release.
+
+After editing any `.cursor/rules/*.mdc` here, run `node scripts/sync-claude-rules.mjs` so Claude Code sees the change (Cursor reads the `.mdc` directly; Claude Code reads the copy in `.claude/rules/`).

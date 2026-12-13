@@ -1,6 +1,6 @@
 # SCONE Code Verification Summary
 
-**Status: 15/15 tests in `run_all.ps1`** (90%+ confidence for anchored full decks; see `docs/CROSS_CODE_TUTORIAL_REVIEW.md`)
+**Status: 15/15 tests in `run_all.ps1`** (90%+ confidence for anchored full decks; see `docs/TUTORIAL_STATUS.md`)
 
 ## Process (maintainers)
 
@@ -46,7 +46,7 @@ Or use `run_all.ps1` from `scone-examples/verify/`.
 
 ## Maintainer policy
 
-**Aggressive + verify when needed:** Every SCONE **full deck** on the tutorial site is either listed here + shown via `?raw`, or **explicitly labeled** on the page as outside this harness. See `.cursor/rules/scone-coding.mdc` (*Full-deck policy*) and `docs/CROSS_CODE_TUTORIAL_REVIEW.md`.
+**Aggressive + verify when needed:** Every SCONE **full deck** on the tutorial site is either listed here + shown via `?raw`, or **explicitly labeled** on the page as outside this harness. See `.cursor/rules/scone-coding.mdc` (*Full-deck policy*) and `docs/TUTORIAL_STATUS.md`.
 
 **Sweep (2026-03-24):** Tutorial pages were audited so non-verify SCONE inputs/snippets have nearby or page-level “not in `run_all.ps1`” / excerpt language (bash/install blocks excluded).
 

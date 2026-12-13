@@ -18,6 +18,8 @@ Decks here are mirrored from the reactormc.net site repository
 (`reactor-monte-carlo-guide`), which is the canonical source. Do not edit deck
 physics in this repo; fixes land upstream and are re-synced here.
 
+Last synced 2026-12-13 from `reactor-monte-carlo-guide` commit `0f154cc`. Run outputs (`*.h5`, `tallies.out`, generated `model.xml`) are not mirrored.
+
 The four BEAVRS full-core decks (`beavrs_fullcore.i`, `beavrs_fullcore.sss`,
 `beavrs_fullcore.scone`, `beavrs_fullcore.py`) were cross-verified in September
 2026: all four codes describe the same geometry, agreeing at 100.000% of 60,000

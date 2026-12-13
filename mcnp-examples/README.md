@@ -6,6 +6,13 @@ with what the site renders.
 
 ## Decks
 
+- `example_pin/pin_cell.i` — the PWR pin cell taught on `/mcnp/example-pin`, and
+  the first runnable deck in the MCNP Path A sequence. Standard Westinghouse
+  17×17 geometry at 4.5 at% enrichment, white cylindrical boundary plus two
+  reflecting planes, so it reports k<sub>∞</sub>. Every dimension, density, and
+  fraction in it comes from `src/data/mcnpPinThread.ts` — change that module,
+  not this file, and keep the two in step. Not verified by execution; there is
+  no MCNP on the maintaining machine.
 - `beavrs_fullcore.i` — **BEAVRS Cycle 1 full-core PWR translation (community
   example deck).** Geometry + material number densities translated from the
   author-verified Cambridge SCONE BEAVRS deck (`reactor-test-decks/

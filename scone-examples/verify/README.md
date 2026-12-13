@@ -8,7 +8,7 @@ These inputs run with SCONE's built-in `IntegrationTestFiles/testLib` (no full A
 
 ## Obtaining these files
 
-They live under **`scone-examples/verify/`** in the ReactorMC website repository. If the canonical Git remote is **private**, use the clone or archive URL your organization provides—the on-disk layout is unchanged. For a **public** educational mirror, prefer linking or cloning that URL so readers can run `run_all.ps1` locally.
+They live under **`scone-examples/verify/`** in the ReactorMC website repository. A **public mirror** of the same `scone-examples/` tree (plus OpenMC examples) is **[github.com/caalh/ReactorMC](https://github.com/caalh/ReactorMC)**. If the canonical site repo is **private**, use your org’s URL—the on-disk layout matches. Readers can clone the public mirror and run `run_all.ps1` locally.
 
 ## Prerequisites
 

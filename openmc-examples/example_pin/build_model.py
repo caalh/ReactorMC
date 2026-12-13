@@ -32,14 +32,14 @@ def main() -> None:
     fuel.add_element("O", 2.0)
 
     clad = openmc.Material(name="Zircaloy-4")
-    clad.set_density("g/cm3", 6.55)
+    clad.set_density("g/cm3", 6.56)
     clad.add_element("Zr", 0.982)
     clad.add_element("Sn", 0.015)
     clad.add_element("Fe", 0.002)
     clad.add_element("Cr", 0.001)
 
     water = openmc.Material(name="Light Water")
-    water.set_density("g/cm3", 1.0)
+    water.set_density("g/cm3", 0.998)
     water.add_nuclide("H1", 2.0)
     water.add_element("O", 1.0)
     water.add_s_alpha_beta("c_H_in_H2O")
@@ -85,17 +85,17 @@ def main() -> None:
     # —— TALLIES ——
     tallies = openmc.Tallies()
 
-    fuel_tally = openmc.Tally(name="fuel flux")
+    fuel_tally = openmc.Tally(name="fuel_flux")
     fuel_tally.filters = [openmc.CellFilter(fuel_cell)]
     fuel_tally.scores = ["flux", "nu-fission", "absorption"]
     tallies.append(fuel_tally)
 
-    clad_tally = openmc.Tally(name="clad flux")
+    clad_tally = openmc.Tally(name="clad_flux")
     clad_tally.filters = [openmc.CellFilter(clad_cell)]
     clad_tally.scores = ["flux", "absorption"]
     tallies.append(clad_tally)
 
-    water_tally = openmc.Tally(name="water flux")
+    water_tally = openmc.Tally(name="water_flux")
     water_tally.filters = [openmc.CellFilter(water_cell)]
     water_tally.scores = ["flux", "absorption"]
     tallies.append(water_tally)
@@ -107,9 +107,9 @@ def main() -> None:
     keff = sp.keff
     print(f"k-effective: {keff.nominal_value:.5f} ± {keff.std_dev:.5f}")
 
-    fuel_flux = sp.get_tally(name="fuel flux")
-    clad_flux = sp.get_tally(name="clad flux")
-    water_flux = sp.get_tally(name="water flux")
+    fuel_flux = sp.get_tally(name="fuel_flux")
+    clad_flux = sp.get_tally(name="clad_flux")
+    water_flux = sp.get_tally(name="water_flux")
 
     print("\nFlux Results:")
     print(
@@ -128,8 +128,10 @@ def main() -> None:
     print("\nReaction Rates in Fuel:")
     print(f"Nu-fission rate: {nu_fission_rate.mean[0, 0, 0]:.3e}")
     print(f"Absorption rate: {absorption_rate.mean[0, 0, 0]:.3e}")
-    eta = nu_fission_rate.mean[0, 0, 0] / absorption_rate.mean[0, 0, 0]
-    print(f"Eta (η = νΣ_f/Σ_a): {eta:.3f}")
+    # No energy filter on this tally, so the ratio is spectrum-integrated.
+    # It is not the four-factor eta, which is a thermal-group quantity.
+    ratio = nu_fission_rate.mean[0, 0, 0] / absorption_rate.mean[0, 0, 0]
+    print(f"nu-fission / absorption in fuel: {ratio:.3f}")
     print("\nSimulation completed successfully!")
 
 
